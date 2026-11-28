@@ -3,9 +3,11 @@
 Handlers work with AddressBook and Record from homework 06.
 """
 
+import difflib
 import shlex
 
 from assistant.cli.decorators import input_error
+from assistant.cli.tables import contacts_table, notes_table
 from assistant.contacts import AddressBook, Record
 from assistant.notes.note import Note
 from assistant.notes.notebook import NoteBook
@@ -32,18 +34,40 @@ SECTIONS = {
   remove-phone <name> <phone>    - remove a phone
   delete-contact <name>          - delete a contact
   all                            - show all contacts
-  search-contact <query>         - search contacts
+  search-contact <query>         - search name/phone/email/address/birthday
   add-email <name> <email>       - add an email
   add-address <name> <address>   - add an address
   add-birthday <name> <date>     - add a birthday (DD.MM.YYYY)
   show-birthday <name>           - show a birthday
   birthdays [N]                  - birthdays in the next N days""",
     "notes": """Notes:
+  all-notes                      - show all notes as a table
   add-note <text>                - add a note
   edit-note <ID> <text>          - edit a note
   search-note <query>            - search notes
-  delete-note <ID>               - delete a note""",
+  delete-note <ID>               - delete a note
+  add-tag <ID> <tag>             - add a tag to a note
+  remove-tag <ID> <tag>          - remove a tag from a note
+  show-tags <ID>                 - show tags of a note""",
 }
+
+COMMANDS = (
+    "hello", "help", "exit", "close", *SECTIONS,
+    "add", "change", "phone", "rename", "remove-phone", "delete-contact",
+    "all", "search-contact", "add-email", "add-address", "add-birthday",
+    "show-birthday", "birthdays", "add-note", "edit-note", "search-note",
+    "delete-note", "add-tag", "remove-tag", "show-tags", "all-notes",
+)
+
+
+def suggest_command(command):
+    """Suggest the closest command for a typo without executing it."""
+    matches = difflib.get_close_matches(
+        command.lower(), COMMANDS, n=1, cutoff=0.6
+    )
+    if matches:
+        return f"Можливо, ви мали на увазі: {matches[0]}"
+    return "Invalid command."
 
 
 def parse_input(user_input: str):
@@ -220,7 +244,7 @@ def birthdays(args, book):
 
 @input_error
 def search_contact(args, book):
-    """Search contacts by name or phone."""
+    """Search contacts by name, phone, email, address or birthday."""
     if not args:
         raise ValueError("Give me a search query please.")
 
@@ -230,7 +254,7 @@ def search_contact(args, book):
     if not results:
         return "No contacts found."
 
-    return "\n".join(str(record) for record in results)
+    return contacts_table(results)
 
 
 @input_error
@@ -238,7 +262,15 @@ def show_all(book):
     """Show all contacts."""
     if not book:
         return "No contacts saved."
-    return "\n".join(str(record) for record in book.values())
+    return contacts_table(book.values())
+
+
+@input_error
+def show_all_notes(notebook):
+    """Show all notes in a table."""
+    if not notebook:
+        return "No notes saved."
+    return notes_table(notebook)
 
 
 @input_error
@@ -263,10 +295,7 @@ def search_note(args, notebook):
     if not results:
         return "No notes found."
 
-    return "\n".join(
-        f"ID: {note_id} | {note.text}"
-        for note_id, note in results.items()
-    )
+    return notes_table(results)
 
 
 @input_error
@@ -293,6 +322,45 @@ def delete_note(args, notebook):
     note_id = int(args[0])
     notebook.delete(note_id)
     return f"Note {note_id} deleted."
+
+
+def _get_note(note_id, notebook):
+    """Validate a note ID and return its note."""
+    if not note_id.isdigit():
+        raise ValueError("Note ID must be a number.")
+    note_id = int(note_id)
+    if note_id not in notebook:
+        raise KeyError(f"Note {note_id} not found.")
+    return notebook[note_id]
+
+
+@input_error
+def add_tag(args, notebook):
+    """Add a tag to an existing note."""
+    if len(args) < 2:
+        raise ValueError("Give me a note ID and a tag please.")
+    note = _get_note(args[0], notebook)
+    note.add_tag(" ".join(args[1:]))
+    return "Tag added."
+
+
+@input_error
+def remove_tag(args, notebook):
+    """Remove a tag from an existing note."""
+    if len(args) < 2:
+        raise ValueError("Give me a note ID and a tag please.")
+    note = _get_note(args[0], notebook)
+    note.remove_tag(" ".join(args[1:]))
+    return "Tag removed."
+
+
+@input_error
+def show_tags(args, notebook):
+    """Show all tags of an existing note."""
+    if len(args) != 1:
+        raise ValueError("Give me a note ID please.")
+    note = _get_note(args[0], notebook)
+    return ", ".join(note.tags) or "No tags."
 
 
 def main():
@@ -364,11 +432,21 @@ def main():
             save_data(notebook, NOTEBOOK_FILE)
         elif command == "search-note":
             print(search_note(args, notebook))
+        elif command == "all-notes":
+            print(show_all_notes(notebook))
         elif command == "edit-note":
             print(edit_note(args, notebook))
             save_data(notebook, NOTEBOOK_FILE)
         elif command == "delete-note":
             print(delete_note(args, notebook))
             save_data(notebook, NOTEBOOK_FILE)
+        elif command == "add-tag":
+            print(add_tag(args, notebook))
+            save_data(notebook, NOTEBOOK_FILE)
+        elif command == "remove-tag":
+            print(remove_tag(args, notebook))
+            save_data(notebook, NOTEBOOK_FILE)
+        elif command == "show-tags":
+            print(show_tags(args, notebook))
         else:
-            print("Invalid command.")
+            print(suggest_command(command))
