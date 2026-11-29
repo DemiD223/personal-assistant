@@ -27,7 +27,9 @@ class AddressBook(UserDict):
         self.data[new_name] = record
 
     def search(self, query: str):
-        """Search contacts by partial name or phone number.
+        """Search by partial name, phone, email, address or birthday.
+
+        Text searches ignore case. Birthdays use DD.MM.YYYY format.
 
         Examples:
             search("ivan") -> finds Ivan Petrenko
@@ -46,9 +48,13 @@ class AddressBook(UserDict):
         results = []
 
         for record in self.data.values():
-            name = record.name.value.lower()
-
-            if query in name:
+            fields = (
+                record.name, record.email, record.address, record.birthday
+            )
+            if any(
+                query in str(field).lower()
+                for field in fields if field is not None
+            ):
                 results.append(record)
                 continue
 
