@@ -63,7 +63,7 @@ python main.py
 зберігається без змін та використовується під час пошуку.
 
 Якщо в назві команди є опечатка, помічник підкаже:
-`Можливо, ви мали на увазі: help`. Введіть виправлену команду ще раз,
+`Did you mean: help?`. Введіть виправлену команду ще раз,
 щоб виконати її. Якщо схожої команди немає, буде `Invalid command.`.
 
 ```text
@@ -79,21 +79,22 @@ remove-tag 1 робота
 ```
 personal-assistant/
 ├── main.py                 # точка входу
-└── assistant/
-    ├── contacts/           # Field, Name, Phone, Record, AddressBook
-    ├── notes/              # Note, NoteBook
-    ├── storage/            # збереження та завантаження даних
-    └── cli/                # цикл команд, обробники, input_error
+├── assistant/
+│   ├── contacts/           # Field, Name, Phone, Record, AddressBook
+│   ├── notes/              # Note, NoteBook
+│   ├── storage/            # збереження та завантаження даних
+│   └── cli/                # цикл команд, обробники, input_error, таблиці
+└── tests/                  # автотести (pytest)
 ```
 
 ## Команда
 
 | Роль | Учасник |
 |---|---|
-| Тімлід | [@DemiD223](https://github.com/DemiD223) |
-| Скрам-майстер | |
-| Розробник 1 | [@BullseyeProg](https://github.com/BullseyeProg) |
-| Розробник 2 | [@DemiD223](https://github.com/DemiD223) |
-| Розробник 3 | Hrigoriu |
+| Тімлід        | [@DemiD223](https://github.com/DemiD223) |
+| Скрам-майстер | [@anvitindia1-afk](https://github.com/anvitindia1-afk) |
+| Розробник 1   | [@BullseyeProg](https://github.com/BullseyeProg) |
+| Розробник 2   | [@DemiD223](https://github.com/DemiD223) |
+| Розробник 3   | [@Hrigoriu](https://github.com/Hrigoriu) |
 
 Правила роботи з репозиторієм — у файлі [CONTRIBUTING.md](CONTRIBUTING.md).

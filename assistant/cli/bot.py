@@ -66,7 +66,7 @@ def suggest_command(command):
         command.lower(), COMMANDS, n=1, cutoff=0.6
     )
     if matches:
-        return f"Можливо, ви мали на увазі: {matches[0]}"
+        return f"Did you mean: {matches[0]}?"
     return "Invalid command."
 
 

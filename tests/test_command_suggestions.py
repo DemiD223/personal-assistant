@@ -12,7 +12,7 @@ from assistant.cli import bot
 ])
 def test_suggestions_cover_every_command(command):
     assert bot.suggest_command(command + "x") == (
-        f"Можливо, ви мали на увазі: {command}"
+        f"Did you mean: {command}?"
     )
 
 
@@ -23,7 +23,7 @@ def test_suggestions_cover_every_command(command):
 ])
 def test_common_typos(typo, expected):
     assert bot.suggest_command(typo) == (
-        f"Можливо, ви мали на увазі: {expected}"
+        f"Did you mean: {expected}?"
     )
 
 
@@ -50,8 +50,8 @@ def test_cli_suggests_without_executing_and_continues(
     bot.main()
     output = capsys.readouterr().out
 
-    assert "Можливо, ви мали на увазі: add-note" in output
-    assert "Можливо, ви мали на увазі: help" in output
+    assert "Did you mean: add-note?" in output
+    assert "Did you mean: help?" in output
     assert "Invalid command." in output
     assert "How can I help you?" in output
     assert "Good bye!" in output
