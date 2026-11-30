@@ -35,6 +35,17 @@ class NoteBook(UserDict):
             if query in note.text.lower()
         }
 
+    def find_by_tag(self, tag: str):
+        """Find notes that have the given tag (case-insensitive)."""
+        tag = tag.strip().lower()
+        if not tag:
+            return {}
+        return {
+            note_id: note
+            for note_id, note in self.data.items()
+            if tag in note.tags
+        }
+
     def edit(self, note_id, new_text):
         """"Replace the text by ID"""
         if note_id not in self.data:

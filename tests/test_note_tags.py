@@ -103,3 +103,22 @@ def test_cli_tags_survive_restarts_and_removal(tmp_path, monkeypatch, capsys):
     output = run(['show-tags 1', 'exit'])
     assert "next week" in output
     assert "work" not in output
+
+
+def test_find_by_tag_ignores_case_and_spaces():
+    notebook = NoteBook()
+    first = notebook.add(Note("Meeting", ["work"]))
+    notebook.add(Note("Shopping", ["home"]))
+
+    assert list(notebook.find_by_tag(" WORK ")) == [first]
+    assert notebook.find_by_tag("missing") == {}
+    assert notebook.find_by_tag("  ") == {}
+
+
+def test_search_tag_command():
+    notebook = NoteBook()
+    notebook.add(Note("Meeting", ["work"]))
+
+    assert "Meeting" in bot.search_tag(["work"], notebook)
+    assert bot.search_tag(["home"], notebook) == "No notes found."
+    assert "tag" in bot.search_tag([], notebook)
