@@ -45,6 +45,7 @@ SECTIONS = {
   add-note <text>                - add a note
   edit-note <ID> <text>          - edit a note
   search-note <query>            - search notes
+  search-tag <tag>               - find notes by tag
   delete-note <ID>               - delete a note
   add-tag <ID> <tag>             - add a tag to a note
   remove-tag <ID> <tag>          - remove a tag from a note
@@ -57,6 +58,7 @@ COMMANDS = (
     "all", "search-contact", "add-email", "add-address", "add-birthday",
     "show-birthday", "birthdays", "add-note", "edit-note", "search-note",
     "delete-note", "add-tag", "remove-tag", "show-tags", "all-notes",
+    "search-tag",
 )
 
 
@@ -299,6 +301,20 @@ def search_note(args, notebook):
 
 
 @input_error
+def search_tag(args, notebook):
+    """Find notes by tag."""
+    if not args:
+        raise ValueError("Give me a tag please.")
+
+    results = notebook.find_by_tag(" ".join(args))
+
+    if not results:
+        return "No notes found."
+
+    return notes_table(results)
+
+
+@input_error
 def edit_note(args, notebook):
     """Edit the text of a note by its ID."""
     if len(args) < 2:
@@ -434,6 +450,8 @@ def main():
             print(search_note(args, notebook))
         elif command == "all-notes":
             print(show_all_notes(notebook))
+        elif command == "search-tag":
+            print(search_tag(args, notebook))
         elif command == "edit-note":
             print(edit_note(args, notebook))
             save_data(notebook, NOTEBOOK_FILE)
