@@ -103,10 +103,19 @@ personal-assistant/
 
 | Роль | Учасник |
 |---|---|
-| Тімлід        | [@DemiD223](https://github.com/DemiD223) |
+| Тімлід, розробник | [@DemiD223](https://github.com/DemiD223) |
 | Скрам-майстер | [@anvitindia1-afk](https://github.com/anvitindia1-afk) |
-| Розробник 1   | [@BullseyeProg](https://github.com/BullseyeProg) |
-| Розробник 2   | [@DemiD223](https://github.com/DemiD223) |
-| Розробник 3   | [@Hrigoriu](https://github.com/Hrigoriu) |
+| Розробник | [@BullseyeProg](https://github.com/BullseyeProg) |
+| Розробник | [@Hrigoriu](https://github.com/Hrigoriu) |
+| Розробник | yurbusht |
+
+**Внесок:**
+- Олександр — структура проєкту, правила роботи, Trello, рев'ю та злиття PR.
+- Анвіт — організація зустрічей, контроль прогресу, презентація.
+- Дмитро — пошук контактів, теги, підказки команд, табличний вивід, тести.
+- Григорій — тести для нових полів і команд, Readme.
+- Юрій — був на зв'язку з командою.
+
+Базовий функціонал зібрано на основі домашніх завдань учасників.
 
 Правила роботи з репозиторієм — у файлі [CONTRIBUTING.md](CONTRIBUTING.md).
